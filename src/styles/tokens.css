@@ -1,0 +1,150 @@
+@layer reset, base, theme, components, utilities;
+
+@layer theme {
+  :root {
+    /* Royal Blush Pink & Champagne Gold Luxury Palette */
+    --color-primary-pink: #F8DCE5;
+    --color-light-pink: #FFF3F6;
+    --color-champagne-gold: #D6B36A;
+    --color-deep-gold: #A9823D;
+    --color-gold-light: #F0D597;
+    --color-cream: #FFF9F0;
+    --color-text: #604B50;
+    --color-text-dark: #3D262C;
+    --color-white: #FFFFFF;
+    --color-rose-gold: #E29B90;
+
+    /* Legacy mapping tokens for backwards compatibility & elegance */
+    --color-maroon: #5A1624;
+    --color-burgundy: #3D0D18;
+    --color-gold: var(--color-champagne-gold);
+    --color-ivory: var(--color-cream);
+    --color-temple-green: #263D31;
+
+    /* Surface & Text Tokens */
+    --surface-canvas: var(--color-light-pink);
+    --surface-elevated: #FFF7F9;
+    --surface-card: rgba(255, 249, 240, 0.94);
+    --surface-card-blur: rgba(255, 243, 246, 0.88);
+    --surface-parchment: var(--color-cream);
+    --text-primary: var(--color-text);
+    --text-bright: var(--color-text-dark);
+    --text-accent: var(--color-deep-gold);
+    --text-on-gold: #3D262C;
+    --text-on-ivory: var(--color-text);
+
+    /* Theme Accent Defaults (overridden by [data-theme]) */
+    --theme-accent-color: var(--color-champagne-gold);
+    --theme-accent-surface: rgba(255, 249, 240, 0.96);
+    --theme-accent-glow: rgba(214, 179, 106, 0.25);
+    --theme-badge-bg: var(--color-primary-pink);
+    --theme-badge-text: var(--color-deep-gold);
+
+    /* Typography Stacks */
+    --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --font-editorial: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --font-body: 'Poppins', 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-gujarati: 'Noto Sans Gujarati', 'Nirmala UI', 'Shruti', sans-serif;
+    --font-hindi: 'Noto Sans Devanagari', 'Mangal', 'Nirmala UI', sans-serif;
+    --font-script: 'Great Vibes', 'Alex Brush', 'Brush Script MT', cursive;
+
+    /* Fluid Typography Scale */
+    --text-hero: clamp(2.25rem, 1.5rem + 3vw, 4.25rem);
+    --text-script: clamp(2.2rem, 1.5rem + 2.8vw, 4rem);
+    --text-h1: clamp(1.85rem, 1.35rem + 2.2vw, 3.25rem);
+    --text-h2: clamp(1.4rem, 1.15rem + 1.3vw, 2.35rem);
+    --text-h3: clamp(1.15rem, 1.02rem + 0.7vw, 1.55rem);
+    --text-body: clamp(0.95rem, 0.92rem + 0.22vw, 1.125rem);
+    --text-sm: clamp(0.82rem, 0.8rem + 0.12vw, 0.92rem);
+    --text-xs: clamp(0.72rem, 0.7rem + 0.1vw, 0.8rem);
+
+    /* Spacing Scale */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+
+    /* Radii */
+    --radius-sm: 0.5rem;
+    --radius-md: 0.875rem;
+    --radius-lg: 1.25rem;
+    --radius-xl: 1.75rem;
+    --radius-arch: 999px 999px 1.25rem 1.25rem;
+    --radius-pill: 9999px;
+
+    /* Borders & Gold Accents */
+    --border-gold-hairline: 1px solid rgba(214, 179, 106, 0.45);
+    --border-gold-strong: 1.5px solid var(--color-champagne-gold);
+    --border-gold-double: 3px double var(--color-champagne-gold);
+    --shadow-card: 0 14px 36px rgba(96, 75, 80, 0.12), 0 2px 8px rgba(96, 75, 80, 0.06);
+    --shadow-gold-glow: 0 0 28px rgba(214, 179, 106, 0.32);
+    --shadow-envelope: 0 20px 48px rgba(96, 75, 80, 0.22);
+
+    /* Layout & Touch Targets */
+    --container-max: 68rem;
+    --container-reading: 48rem;
+    --target-size: 44px;
+
+    /* Z-Index Layers */
+    --z-ambient: 1;
+    --z-content: 10;
+    --z-doors: 30;
+    --z-header: 40;
+    --z-drawer: 50;
+    --z-modal: 60;
+  }
+
+  [data-theme='blush'], [data-theme='maroon'] {
+    --theme-accent-color: var(--color-champagne-gold);
+    --theme-accent-surface: rgba(255, 249, 240, 0.95);
+    --theme-accent-glow: rgba(214, 179, 106, 0.22);
+    --theme-badge-bg: var(--color-primary-pink);
+    --theme-badge-text: var(--color-deep-gold);
+  }
+
+  [data-theme='royal'] {
+    --theme-accent-color: var(--color-deep-gold);
+    --theme-accent-surface: rgba(255, 247, 249, 0.96);
+    --theme-accent-glow: rgba(214, 179, 106, 0.28);
+    --theme-badge-bg: #FBE6ED;
+    --theme-badge-text: var(--color-deep-gold);
+  }
+
+  [data-theme='haldi'] {
+    --theme-accent-color: #D4A017;
+    --theme-accent-surface: rgba(255, 252, 238, 0.96);
+    --theme-accent-glow: rgba(244, 196, 48, 0.32);
+    --theme-badge-bg: #FEF3C7;
+    --theme-badge-text: #92400E;
+  }
+
+  [data-theme='mehendi'] {
+    --theme-accent-color: #263D31;
+    --theme-accent-surface: rgba(247, 253, 249, 0.96);
+    --theme-accent-glow: rgba(38, 61, 49, 0.25);
+    --theme-badge-bg: #DCFCE7;
+    --theme-badge-text: #166534;
+  }
+
+  [data-theme='garba'] {
+    --theme-accent-color: #C0392B;
+    --theme-accent-surface: rgba(255, 247, 249, 0.96);
+    --theme-accent-glow: rgba(214, 179, 106, 0.3);
+    --theme-badge-bg: #FCE7F3;
+    --theme-badge-text: #9D174D;
+  }
+
+  [data-theme='sacred'] {
+    --theme-accent-color: #A9823D;
+    --theme-accent-surface: rgba(255, 249, 240, 0.96);
+    --theme-accent-glow: rgba(214, 179, 106, 0.3);
+    --theme-badge-bg: #FFF1F2;
+    --theme-badge-text: #9F1239;
+  }
+}

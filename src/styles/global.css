@@ -1,0 +1,225 @@
+@layer reset {
+  html {
+    box-sizing: border-box;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  :where(
+    html,
+    body,
+    main,
+    header,
+    footer,
+    nav,
+    section,
+    article,
+    aside,
+    div,
+    span,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    ul,
+    ol,
+    li,
+    dl,
+    dt,
+    dd,
+    figure,
+    figcaption,
+    blockquote,
+    form,
+    fieldset,
+    legend,
+    label,
+    input,
+    select,
+    textarea,
+    button,
+    a,
+    dialog,
+    img,
+    svg
+  ) {
+    box-sizing: inherit;
+  }
+
+  :where(html, body, h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote) {
+    margin: 0;
+  }
+
+  :where(ul, ol) {
+    padding-inline-start: 0;
+    list-style: none;
+  }
+
+  :where(img, svg, picture, canvas) {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  :where(button, input, select, textarea) {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+@layer base {
+  html {
+    scroll-padding-block-start: 5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    min-block-size: 100dvh;
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-editorial);
+    font-size: var(--text-body);
+    line-height: 1.55;
+    font-size-adjust: from-font;
+    overflow-wrap: break-word;
+    margin: 0;
+  }
+
+  :where(html[lang='gu']) body {
+    font-family: var(--font-gujarati);
+  }
+
+  @supports not (font-size-adjust: from-font) {
+    body {
+      line-height: 1.62;
+    }
+
+    :where(html[lang='gu']) body {
+      font-size: clamp(0.95rem, 0.92rem + 0.22vw, 1.125rem);
+      line-height: 1.65;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--text-bright);
+    line-height: 1.2;
+    text-wrap: balance;
+    font-size-adjust: from-font;
+  }
+
+  :where(html[lang='gu']) h1,
+  :where(html[lang='gu']) h2,
+  :where(html[lang='gu']) h3,
+  :where(html[lang='gu']) h4 {
+    font-family: var(--font-gujarati);
+    line-height: 1.32;
+  }
+
+  h1 {
+    font-size: var(--text-h1);
+  }
+
+  h2 {
+    font-size: var(--text-h2);
+  }
+
+  h3 {
+    font-size: var(--text-h3);
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  :where(a, code) {
+    overflow-wrap: anywhere;
+  }
+
+  a {
+    color: var(--color-gold-light);
+    text-underline-offset: 0.2em;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--color-gold-light);
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+    font-size-adjust: from-font;
+  }
+
+  .font-editorial {
+    font-family: var(--font-editorial);
+    font-size-adjust: from-font;
+  }
+
+  .font-gujarati {
+    font-family: var(--font-gujarati);
+    font-size-adjust: from-font;
+  }
+
+  .font-script {
+    font-family: var(--font-script);
+    font-size: var(--text-script);
+    line-height: 1.2;
+  }
+
+  :where(html[lang='gu']) .font-script {
+    font-family: var(--font-gujarati);
+    font-weight: 700;
+  }
+
+  .skip-link {
+    position: absolute;
+    inset-block-start: -100%;
+    inset-inline-start: var(--space-4);
+    z-index: var(--z-modal);
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--target-size);
+    padding-inline: var(--space-4);
+    padding-block: var(--space-2);
+    background-color: var(--color-gold-light);
+    color: var(--color-burgundy);
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .skip-link:focus-visible {
+    inset-block-start: var(--space-3);
+  }
+
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+}
